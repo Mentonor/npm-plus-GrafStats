@@ -50,8 +50,12 @@ process_logfile(){
   # get time from logs
   measurementtime=`echo ${line:1:26} `
 
-  # Extract User-Agent
+  # Extract User-Agent: try NPMplus [Sent-to …] format first, then
+  # fall back to standard nginx format (UA is after the referer field)
   useragent=`echo $line | grep -oP '\[Sent-to [^]]+\] "\K[^"]+'`
+  if [ -z "$useragent" ]; then
+    useragent=`echo $line | sed -n 's/.*"[^"]*" [0-9]\{3\} [0-9]* [0-9]* \S* //p'`
+  fi
 
   if [[ $outsideip =~ $internalips ]] || [[ $outsideip =~ $externalip ]]
   then

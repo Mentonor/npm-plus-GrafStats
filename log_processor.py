@@ -478,6 +478,17 @@ def _parse_proxy_line(line: str) -> dict | None:
 
     target_ip = _extract_target_ip(line) or outside_ip
 
+    # Extract User-Agent: try NPMplus [Sent-to …] format first, then
+    # fall back to parsing the standard nginx log format where the UA is
+    # the text after the referer field (which follows the bytes field).
+    useragent = _extract_useragent(line)
+    if useragent == '-':
+        remaining = line[m.end():].strip()
+        if remaining:
+            parts = remaining.split(None, 1)  # [referer, user_agent]
+            if len(parts) > 1:
+                useragent = parts[1]
+
     return {
         'timestamp':  ts,
         'outside_ip': outside_ip,
@@ -485,7 +496,7 @@ def _parse_proxy_line(line: str) -> dict | None:
         'domain':     _extract_domain(line),
         'statuscode': statuscode,
         'length':     length,
-        'useragent':  _extract_useragent(line),
+        'useragent':  useragent,
         'log_type':   'proxy',
     }
 
@@ -522,6 +533,16 @@ def _parse_redirection_line(line: str) -> dict | None:
         _debug_print(f"Malformed redirection log (invalid client IP {outside_ip_raw!r}): {line!r}")
         return None
 
+    # Extract User-Agent: try NPMplus [Sent-to …] format first, then
+    # fall back to parsing the remaining text after the regex match.
+    useragent = _extract_useragent(line)
+    if useragent == '-':
+        remaining = line[m.end():].strip()
+        if remaining:
+            parts = remaining.split(None, 1)  # [referer, user_agent]
+            if len(parts) > 1:
+                useragent = parts[1]
+
     return {
         'timestamp':  ts,
         'outside_ip': outside_ip,
@@ -529,7 +550,7 @@ def _parse_redirection_line(line: str) -> dict | None:
         'domain':     _extract_domain(line),
         'statuscode': statuscode,
         'length':     0,
-        'useragent':  _extract_useragent(line),
+        'useragent':  useragent,
         'log_type':   'redirection',
     }
 
