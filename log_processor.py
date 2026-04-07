@@ -1033,15 +1033,15 @@ def main() -> None:
     if redirection_mode == 'TRUE':
         print("Mode: Reverse-Proxy + Redirection logs")
         patterns = [
-            ('/data/nginx/*access.log',       'proxy'),
-            ('/data/nginx/*redirection.log', 'redirection'),
+            ('/nginx/*access.log',       'proxy'),
+            ('/nginx/*redirection.log', 'redirection'),
         ]
     elif redirection_mode == 'ONLY':
         print("Mode: Redirection logs only")
-        patterns = [('/data/nginx/*redirection.log', 'redirection')]
+        patterns = [('/nginx/*redirection.log', 'redirection')]
     else:
         print("Mode: Reverse-Proxy logs only")
-        patterns = [('/data/nginx/*access.log', 'proxy')]
+        patterns = [('/nginx/*access.log', 'proxy')]
 
     # ------------------------------------------------------------------
     # Start initial tail threads for currently existing log files
@@ -1057,7 +1057,7 @@ def main() -> None:
     # ------------------------------------------------------------------
     # Start watchdog observer to detect new / rotated log files
     # ------------------------------------------------------------------
-    log_dir = '/data/nginx'
+    log_dir = '/nginx'
     observer = None
     if os.path.isdir(log_dir):
         handler = _LogDirectoryHandler(patterns)
