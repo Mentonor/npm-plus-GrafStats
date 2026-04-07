@@ -4,6 +4,7 @@ added
 - better log filter against log poisoning attempts
 - ipv4 and ivp6 logging
 - a lot better performance than orignal bash version
+
 broken features
 - No info about browser, browser version and OS in the dashboard
 
