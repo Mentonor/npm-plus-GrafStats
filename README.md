@@ -1,4 +1,13 @@
-# npmGrafStats
+# npm plus grafstats python version
+added 
+- ips whitelist option
+- better log filter against log poisoning attempts
+- ipv4 and ivp6 logging
+- a lot better performance than orignal bash version
+broken features
+- No info about browser, browser version and OS in the dashboard
+
+# Orginal npmGrafStats markdown
 NginxProxyManager Grafana Statistics.
 
 This project analyzes the logs of the Nginx Proxy Manager and exports them to InfluxDB to be used in a Grafana Dashboard. npmGrafStats can save the Revers-Proxy and/or the Redirection Logs. Also a exclusion of IP's from for example external montitoring services is possible. 
