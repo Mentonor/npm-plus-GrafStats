@@ -1,4 +1,4 @@
-#!/usr/bin/python3
+#!/usr/bin/python3 -u
 """Unified log processor for NPMplus/NginxProxyManager.
 
 Replaces sendips.sh, sendredirectionips.sh, Getipinfo.py, and Internalipinfo.py
@@ -1033,15 +1033,15 @@ def main() -> None:
     if redirection_mode == 'TRUE':
         print("Mode: Reverse-Proxy + Redirection logs")
         patterns = [
-            ('/logs/proxy-host-*_access.log',       'proxy'),
-            ('/logs/redirection-host-*_access.log', 'redirection'),
+            ('/data/nginx/*access.log',       'proxy'),
+            ('/data/nginx/*redirection.log', 'redirection'),
         ]
     elif redirection_mode == 'ONLY':
         print("Mode: Redirection logs only")
-        patterns = [('/logs/redirection-host-*_access.log', 'redirection')]
+        patterns = [('/data/nginx/*redirection.log', 'redirection')]
     else:
         print("Mode: Reverse-Proxy logs only")
-        patterns = [('/logs/proxy-host-*_access.log', 'proxy')]
+        patterns = [('/data/nginx/*access.log', 'proxy')]
 
     # ------------------------------------------------------------------
     # Start initial tail threads for currently existing log files
@@ -1057,7 +1057,7 @@ def main() -> None:
     # ------------------------------------------------------------------
     # Start watchdog observer to detect new / rotated log files
     # ------------------------------------------------------------------
-    log_dir = '/logs'
+    log_dir = '/data/nginx'
     observer = None
     if os.path.isdir(log_dir):
         handler = _LogDirectoryHandler(patterns)
